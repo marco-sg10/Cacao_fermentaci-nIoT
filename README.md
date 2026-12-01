@@ -1,197 +1,237 @@
-# Sistema de Monitoreo IoT para Fermentación de Cacao
 
-Sistema de monitoreo en tiempo real para el proceso de fermentación del cacao, desarrollado para la Cooperativa de Cacao de Tocache, San Martín - Perú.
+# IoT-Based Cacao Fermentation Monitoring System
 
-## Análisis de Necesidades y Problemática
+![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino_Cloud-00979D?style=for-the-badge&logo=arduino&logoColor=white)
+![PlatformIO](https://img.shields.io/badge/PlatformIO-F5822A?style=for-the-badge&logo=platformio&logoColor=white)
+![IoT](https://img.shields.io/badge/Internet_of_Things-2563EB?style=for-the-badge)
 
-### Contexto del Problema
+A real-time IoT monitoring system designed to improve cacao fermentation through embedded systems, environmental sensing, cloud connectivity, and automated alerts.
 
-Durante la visita a campo en Tocache se observó que la fermentación del cacao se realiza de manera empírica, sin registros estandarizados y con un alto nivel de variabilidad entre productores y cooperativas. Los productores se guían por experiencia personal (olor, color, tiempo aproximado y tacto), lo que genera diferencias en calidad entre lotes, incluso dentro de la misma campaña.
+Developed for a cacao agricultural cooperative in Tocache, San Martín, Peru.
 
-**Problemas identificados:**
-- No existe un sistema que registre temperatura interna o humedad durante la fermentación
-- No hay mecanismos que alerten sobre desviaciones en el proceso
-- La falta de un registro estandarizado impide garantizar calidad homogénea y trazabilidad para compradores exigentes
+## Project Overview
 
-**Impacto económico:**
-- Pérdidas económicas por mala fermentación (30% - 50% de reducción del precio del grano)
-- Lotes rechazados o degradados en calidad
-- Dificultad para ingresar a mercados premium que exigen control y evidencia del proceso
+Cacao fermentation is a critical post-harvest process that determines the flavor, aroma, color, and overall quality of cacao beans.
 
-### Descripción del Problema
+In agricultural regions such as Tocache, fermentation is predominantly performed using traditional methods. Producers rely on personal experience, including smell, color, texture, and estimated fermentation time, resulting in significant variability between production batches.
 
-La fermentación del cacao es una etapa crítica de la postcosecha que determina el sabor, aroma, color y calidad final del grano. En países productores como Perú, Colombia y Ecuador, este proceso se realiza mayoritariamente de forma artesanal y presenta una alta variabilidad según clima, humedad, manejo y experiencia del productor.
+This project addresses these challenges through an affordable IoT solution that enables continuous monitoring, early detection of unfavorable conditions, and data-driven decision-making.
 
-En regiones productoras como Tocache (San Martín), una de las zonas con mayor productividad del país, los pequeños agricultores fermentan en cajas artesanales o costales sin registrar temperatura ni humedad, lo que afecta la calidad del grano. Según MINAGRI, el 40% de los lotes no alcanzan el nivel óptimo de fermentación debido a fluctuaciones ambientales y falta de estandarización del proceso.
+## Hardware Prototype
 
-## Objetivos del Proyecto
+<p align="center">
+  <img src="images/Sistema.jpeg" alt="IoT hardware prototype" width="75%">
+</p>
 
-### Objetivo General
+## Problem Statement
 
-Diseñar e implementar un sistema de monitoreo IoT para el proceso de fermentación del cacao en Tocache, capaz de registrar en tiempo real la temperatura y la humedad, y emitir alertas tempranas cuando los valores se desvíen del rango óptimo, con el fin de estandarizar al menos el 80% de las fermentaciones piloto y mejorar la calidad del grano de los productores locales.
+During a field visit to Tocache, several challenges were identified:
 
-### Objetivos Específicos
+- Lack of continuous temperature and humidity monitoring.
+- Absence of automated alerts for unfavorable fermentation conditions.
+- Inconsistent monitoring practices among producers.
+- Limited historical records and process traceability.
+- Variability in cacao bean quality between production batches.
+- Economic losses associated with inadequate fermentation.
 
-- Diseñar la arquitectura del sistema IoT con la ESP32 DevKit V4 e integrar los sensores de temperatura y humedad
-- Integrar sensores económicos y disponibles en el mercado para medir temperatura y humedad
-- Implementar la transmisión de datos en tiempo real hacia Arduino Cloud
-- Diseñar un sistema de alertas sencillo (buzzer y notificación en dashboard)
-- Construir un dashboard básico de registro histórico
-- Validar el prototipo con productores y responsables de calidad
-- Ajustar el diseño según retroalimentación real del usuario
+These challenges highlight the need for an accessible, reliable, and scalable monitoring solution for local agricultural producers.
 
-## Presentación de la Solución
+## Project Objectives
 
-### Características de la Solución
+### General Objective
 
-#### 1. Arquitectura del Sistema
+Design and implement an IoT-based monitoring system capable of recording temperature and humidity in real time and generating early alerts when environmental conditions deviate from configured fermentation thresholds.
 
-##### 1.1 Hardware Implementado
+The project aims to support the standardization of at least 80% of pilot fermentation processes and improve cacao bean quality.
 
-| Componente | Especificaciones |
-|------------|-----------------|
-| **Microcontrolador** | ESP32 (con conectividad WiFi integrada) |
-| **Sensor SHT31** | Temperatura y humedad ambiental<br>Rango: -40°C a +125°C, 0% a 100% HR<br>Precisión: ±0.3°C y ±2% HR |
-| **Sensor DS18B20** | Temperatura interna del grano<br>Rango: -55°C a +125°C<br>Precisión: ±0.5°C<br>Diseño para inmersión directa en la masa de cacao |
-| **Buzzer pasivo** | Alertas sonoras ante desviaciones de parámetros |
+### Specific Objectives
 
-![Montaje del Sistema](images/Sistema.jpeg)
+- Design an embedded IoT architecture using the ESP32 microcontroller.
+- Integrate affordable temperature and humidity sensors.
+- Implement real-time data transmission to Arduino IoT Cloud.
+- Develop an automated alert system.
+- Provide remote monitoring and historical data visualization.
+- Validate the prototype with producers and quality control personnel.
+- Refine the system based on real-world user feedback.
 
-##### 1.2 Conectividad y Comunicación
+## Key Features
 
-- **Conexión WiFi**: Integración con redes locales de la cooperativa
-- **Portal Cautivo**: Sistema de configuración WiFi simplificado (Fermentacion_Setup)
-- **Arduino IoT Cloud**: Plataforma para visualización y almacenamiento de datos en tiempo real
+- Real-time environmental monitoring.
+- Internal cacao mass temperature measurement.
+- Ambient temperature and relative humidity measurement.
+- Automated audible alerts.
+- Cloud-based monitoring dashboard.
+- Mobile and web accessibility.
+- Historical data visualization.
+- CSV data export.
+- Configurable fermentation thresholds.
+- Wi-Fi configuration through a captive portal.
+- Modular embedded software architecture.
+- Low-cost hardware implementation.
 
-#### 2. Funcionalidades Principales
+## Technology Stack
 
-##### 2.1 Monitoreo en Tiempo Real
+| Technology | Application |
+|---|---|
+| C++ | Embedded software development |
+| ESP32 | Microcontroller and wireless connectivity |
+| PlatformIO | Firmware development and compilation |
+| Arduino IoT Cloud | Cloud connectivity and monitoring |
+| SHT31 | Ambient temperature and humidity sensing |
+| DS18B20 | Internal cacao mass temperature sensing |
+| HTML | Wi-Fi configuration portal |
+| I2C | SHT31 sensor communication |
+| OneWire | DS18B20 sensor communication |
+| Wi-Fi | Wireless data transmission |
 
-**Parámetros Monitoreados:**
-- Temperatura ambiental (°C)
-- Humedad relativa del ambiente (%)
-- Temperatura interna del grano de cacao (°C)
+## System Architecture
 
-**Frecuencia de Muestreo:**
-- Lectura cada 30 segundos
-- Transmisión inteligente (solo cambios significativos)
+The system integrates physical sensors, embedded software, wireless communication, cloud services, and user-facing monitoring interfaces.
 
-##### 2.2 Sistema de Alerta Inteligente
+```mermaid
+flowchart TD
+    A[SHT31 Sensor] --> C[ESP32 Microcontroller]
+    B[DS18B20 Sensor] --> C
 
-**Rangos Óptimos de Fermentación:**
-- Temperatura ambiente: ≤ 45°C
-- Temperatura crítica: 52°C (NO SUPERAR)
-- Humedad relativa: 60% ≤ h ≤ 85%
+    C --> D[Data Processing]
+    D --> E[Threshold Evaluation]
+    E --> F[Buzzer Alert]
 
-**Alertas Activas:**
-- Buzzer activa señal sonora cuando se exceden los límites
-- Indicación visual en dashboard (estado de alerta)
+    D --> G[Wi-Fi Connection]
+    G --> H[Arduino IoT Cloud]
 
-##### 2.3 Dashboard en Tiempo Real
+    H --> I[Web Dashboard]
+    H --> J[Mobile Monitoring]
+    H --> K[Historical Data]
+    K --> L[CSV Export]
 
-![Dashboard Arduino Cloud](images/dashboard.png)
-
-**Visualización de Datos:**
-- Gráficos de tendencia temporal de temperatura y humedad
-- Indicadores de estado actual (verde=óptimo / rojo=desviación)
-- Historial de parámetros durante todo el proceso de fermentación
-- Acceso remoto desde cualquier dispositivo con internet
-- Exportación de datos en CSV para análisis posterior
-
-#### 3. Ventajas Competitivas
-
-##### 3.1 Para la Cooperativa
-
-**Automatización del Control**
-- Elimina la necesidad de medición manual constante
-- Libera al personal para otras actividades productivas
-- Reduce el riesgo de error humano en las lecturas
-
-**Reducción de Pérdidas**
-- Detección temprana de condiciones adversas (sobrecalentamiento, baja humedad)
-- Prevención de fermentación defectuosa que afecta calidad del cacao
-- Minimiza pérdidas económicas por lotes rechazados
-
-##### 3.2 Ventajas Técnicas
-
-- **Bajo costo**: Componentes accesibles y de fácil reemplazo
-- **Fácil instalación**: No requiere modificaciones estructurales en cajas de madera
-- **Autonomía**: Sistema autoconfigurado con portal WiFi propio
-- **Mantenimiento mínimo**: Sensores robustos con larga vida útil
-- **Acceso remoto**: Monitoreo desde cualquier ubicación con internet
-
-## Primeros Pasos
-
-### Requisitos Previos
-
-- PlatformIO instalado
-- Cuenta de Arduino IoT Cloud configurada
-- Hardware: ESP32, SHT31, DS18B20, Buzzer
-- Librerías necesarias instaladas
-
-### Instalación
-
-```bash
-# Clonar o descargar el proyecto
-cd prueba_sht31
-
-# Instalar dependencias
-pio lib install
-
-# Compilar el proyecto
-pio run
+    M[Wi-Fi Configuration Portal] --> C
 ```
 
-### Configuración Inicial
+## Hardware Components
 
-1. Conectar el hardware según el diagrama de pines
-2. Cargar el firmware al ESP32
-3. Encender el dispositivo
-4. Conectarse al WiFi: `Fermentacion_Setup` (contraseña: `cacao2025`)
-5. Abrir navegador en: `http://192.168.4.1`
-6. Configurar las credenciales de la red WiFi local
+| Component | Specifications |
+|---|---|
+| ESP32 | Microcontroller with integrated Wi-Fi connectivity |
+| SHT31 | Ambient temperature and relative humidity sensor |
+| DS18B20 | Internal temperature sensor for the cacao mass |
+| Buzzer | Audible alerts when configured thresholds are exceeded |
 
-## Proceso de Uso
+### SHT31 Sensor
 
-### 1. Preparación del Sistema
+- Temperature range: -40°C to +125°C.
+- Relative humidity range: 0% to 100%.
+- Temperature accuracy: approximately ±0.3°C.
+- Relative humidity accuracy: approximately ±2%.
+- Communication protocol: I2C.
 
-1. Colocar el sensor DS18B20 inmerso en la masa de cacao
-2. Posicionar el sensor SHT31 en el ambiente cercano a la caja de fermentación
-3. Encender el dispositivo ESP32
-4. Esperar la señal sonora de conexión exitosa (2 pitidos cortos)
+### DS18B20 Sensor
 
-### 2. Monitoreo Durante la Fermentación
+- Temperature range: -55°C to +125°C.
+- Temperature accuracy: approximately ±0.5°C within its specified accuracy range.
+- Communication protocol: OneWire.
+- Probe designed for internal temperature monitoring of the cacao mass.
 
-- El sistema registra automáticamente temperatura y humedad cada 30 segundos
-- Los datos se transmiten en tiempo real a Arduino IoT Cloud
-- El buzzer activará alertas si los parámetros exceden los rangos óptimos
-- El dashboard muestra el estado actual del proceso
+## Hardware Configuration
 
-### 3. Análisis de Datos
+| Component | ESP32 Pin | Description |
+|---|---|---|
+| SHT31 SDA | GPIO 26 | I2C Data |
+| SHT31 SCL | GPIO 27 | I2C Clock |
+| DS18B20 | GPIO 4 | OneWire communication |
+| Buzzer | GPIO 25 | Digital output, active LOW |
 
-1. Acceder al dashboard de Arduino IoT Cloud
-2. Visualizar los gráficos de tendencia
-3. Exportar los datos en CSV para análisis detallado
-4. Comparar resultados entre diferentes lotes de fermentación
+## Connectivity and Communication
 
-## Estructura del Proyecto
+The system uses Wi-Fi connectivity to transmit sensor measurements to Arduino IoT Cloud.
 
-```
+A built-in captive portal simplifies network configuration, allowing users to configure local Wi-Fi credentials without modifying the firmware.
+
+### Communication Features
+
+- Local Wi-Fi network integration.
+- Captive portal for initial configuration.
+- Real-time cloud data synchronization.
+- Remote access through internet-connected devices.
+- Data transmission based on significant measurement changes.
+
+## Real-Time Monitoring
+
+The system monitors three primary variables:
+
+| Parameter | Unit |
+|---|---|
+| Ambient temperature | °C |
+| Ambient relative humidity | % |
+| Internal cacao mass temperature | °C |
+
+### Sampling Configuration
+
+- Sensor reading interval: 30 seconds.
+- Intelligent data transmission based on significant changes.
+- Continuous threshold evaluation during fermentation.
+
+## Automated Alert System
+
+The embedded software evaluates sensor measurements against configurable fermentation thresholds.
+
+### Configured Thresholds
+
+| Parameter | Configured Value |
+|---|---|
+| Maximum ideal ambient temperature | 45°C |
+| Critical temperature threshold | 52°C |
+| Minimum relative humidity | 60% |
+| Maximum relative humidity | 85% |
+
+These values represent the project's configured monitoring thresholds and can be adjusted according to fermentation conditions and producer requirements.
+
+### Alert Mechanisms
+
+- Audible notifications through the buzzer.
+- Visual alert indicators on the cloud dashboard.
+- Early identification of unfavorable fermentation conditions.
+
+## Cloud Monitoring Dashboard
+
+<p align="center">
+  <img src="images/dashboard.png" alt="Arduino IoT Cloud monitoring dashboard" width="100%">
+</p>
+
+The Arduino IoT Cloud dashboard provides a centralized interface for monitoring fermentation conditions.
+
+### Dashboard Features
+
+- Real-time temperature visualization.
+- Relative humidity monitoring.
+- Historical trend charts.
+- Current fermentation status indicators.
+- Visual alerts for threshold deviations.
+- Remote monitoring from web and mobile devices.
+- CSV data export for further analysis.
+
+## Embedded Software Architecture
+
+The firmware follows a modular architecture that separates sensor management, connectivity, monitoring, configuration, and user interfaces.
+
+```text
 prueba_sht31/
 ├── src/
-│   ├── main.cpp              # Archivo principal (setup y loop)
-│   ├── thingProperties.h     # Configuración Arduino IoT Cloud
-│   ├── config/               # Configuración del sistema
-│   │   └── config.h         # Constantes y parámetros de fermentación
-│   ├── sensors/              # Módulo de sensores
-│   │   └── sensors.h         # Inicialización y lectura de sensores
-│   ├── wifi/                 # Módulo WiFi
-│   │   └── wifi_manager.h    # Gestión de conexión WiFi y portal cautivo
-│   ├── monitoring/           # Módulo de monitoreo
-│   │   └── monitoring.h      # Lógica de monitoreo y alertas
-│   └── html/                 # Páginas HTML del portal
-│       └── pages.h           # Formularios y páginas web
-├── images/                   # Imágenes del sistema y dashboard
+│   ├── main.cpp
+│   ├── thingProperties.h
+│   ├── config/
+│   │   └── config.h
+│   ├── sensors/
+│   │   └── sensors.h
+│   ├── wifi/
+│   │   └── wifi_manager.h
+│   ├── monitoring/
+│   │   └── monitoring.h
+│   └── html/
+│       └── pages.h
+├── images/
 │   ├── Sistema.jpeg
 │   └── dashboard.png
 ├── platformio.ini
@@ -199,67 +239,199 @@ prueba_sht31/
 └── INSTRUCCIONES_COOPERATIVA.md
 ```
 
-## Configuración de Hardware
+### Module Responsibilities
 
-| Componente | Pin ESP32 | Descripción |
-|------------|-----------|-------------|
-| SHT31 SDA | GPIO 26 | I2C Data |
-| SHT31 SCL | GPIO 27 | I2C Clock |
-| DS18B20 | GPIO 4 | OneWire |
-| Buzzer | GPIO 25 | Salida digital (activo en LOW) |
+| Module | Responsibility |
+|---|---|
+| `main.cpp` | System initialization and execution loop |
+| `thingProperties.h` | Arduino IoT Cloud configuration |
+| `config/` | System constants and fermentation thresholds |
+| `sensors/` | Sensor initialization and measurement acquisition |
+| `wifi/` | Wireless connectivity and captive portal management |
+| `monitoring/` | Monitoring logic and automated alerts |
+| `html/` | Wi-Fi configuration web interface |
 
-## Parámetros Configurables
+## Installation and Setup
 
-Los parámetros de fermentación se pueden ajustar en `src/config/config.h`:
+### Prerequisites
 
-```cpp
-const float TEMP_IDEAL_MAX = 45.0;      // Temperatura ideal máxima
-const float TEMP_CRITICA_MAX = 52.0;    // Temperatura crítica
-const float HUMEDAD_MIN = 60.0;         // Humedad mínima
-const float HUMEDAD_MAX = 85.0;         // Humedad máxima
-const unsigned long INTERVALO_LECTURA = 30000;  // Intervalo en ms
-```
+- PlatformIO Core or PlatformIO IDE.
+- Arduino IoT Cloud account.
+- ESP32 development board.
+- SHT31 sensor.
+- DS18B20 temperature probe.
+- Buzzer.
+- Internet-connected Wi-Fi network.
 
-## Compilación y Carga
+### Build the Project
+
+Open a terminal in the PlatformIO project directory.
 
 ```bash
-# Compilar el proyecto
+pio lib install
 pio run
+```
 
-# Cargar al dispositivo ESP32
+### Upload the Firmware
+
+Connect the ESP32 to your computer and execute:
+
+```bash
 pio run --target upload
+```
 
-# Monitor serial para depuración
+### Serial Monitoring
+
+```bash
 pio device monitor
 ```
 
-## Resultados Esperados
+## Initial Configuration
 
-- **Estandarización**: 80% de las fermentaciones dentro de rangos óptimos
-- **Reducción de pérdidas**: Disminución del 30% en lotes rechazados
-- **Mejora de calidad**: Incremento en el precio del grano por mejor fermentación
-- **Trazabilidad**: Registro histórico completo de cada lote
-- **Accesibilidad**: Monitoreo remoto desde cualquier ubicación
+1. Connect the hardware components according to the pin configuration.
+2. Configure the Arduino IoT Cloud device and required cloud properties.
+3. Upload the firmware to the ESP32.
+4. Power on the device.
+5. Connect to the `Fermentacion_Setup` Wi-Fi access point using the configured password.
+6. Open the configuration portal at `http://192.168.4.1`.
+7. Enter the local Wi-Fi network credentials.
+8. Verify connectivity and sensor measurements.
 
-## Requisitos de Software
+Cloud credentials, device secrets, and network passwords must be configured locally and should never be committed to a public repository.
 
-- PlatformIO Core
-- Arduino IoT Cloud
-- Librerías:
-  - WiFi
-  - WebServer
-  - Preferences
-  - Wire
-  - Adafruit SHT31
-  - OneWire
-  - DallasTemperature
-  - ArduinoIoTCloud
+## Configurable Parameters
 
+Fermentation monitoring thresholds can be modified in:
 
-## Autores y Colaboradores
+`src/config/config.h`
 
-Marco Sabino (desarrollador) y la Cooperativa de Cacao - Tocache, San Martín - Perú
+```cpp
+const float TEMP_IDEAL_MAX = 45.0;
+const float TEMP_CRITICA_MAX = 52.0;
+const float HUMEDAD_MIN = 60.0;
+const float HUMEDAD_MAX = 85.0;
 
-## Licencia
+const unsigned long INTERVALO_LECTURA = 30000;
+```
 
-Proyecto desarrollado para fines de mejora de la calidad del cacao en la región de San Martín.
+These parameters allow the monitoring system to adapt to different environmental conditions and fermentation requirements.
+
+## Operational Workflow
+
+### 1. System Preparation
+
+- Position the DS18B20 probe inside the cacao mass.
+- Place the SHT31 sensor near the fermentation box.
+- Power on the ESP32.
+- Wait for the successful connection notification.
+
+### 2. Fermentation Monitoring
+
+- Collect temperature and humidity measurements automatically.
+- Transmit measurements to Arduino IoT Cloud.
+- Evaluate measurements against configured thresholds.
+- Activate audible and visual alerts when deviations occur.
+- Monitor fermentation conditions remotely.
+
+### 3. Data Analysis
+
+- Access the Arduino IoT Cloud dashboard.
+- Review historical temperature and humidity trends.
+- Export measurements in CSV format.
+- Compare environmental conditions across fermentation batches.
+- Use historical information to support process improvement.
+
+## Software Dependencies
+
+- WiFi
+- WebServer
+- Preferences
+- Wire
+- Adafruit SHT31
+- OneWire
+- DallasTemperature
+- ArduinoIoTCloud
+
+Dependencies are managed through PlatformIO.
+
+## Technical Advantages
+
+### Low-Cost Implementation
+
+Uses affordable and widely available electronic components, making the system accessible to small agricultural producers.
+
+### Modular Architecture
+
+Separates hardware integration, connectivity, monitoring, and configuration to improve maintainability.
+
+### Non-Invasive Installation
+
+Designed to integrate with existing wooden fermentation boxes without requiring major structural modifications.
+
+### Remote Accessibility
+
+Enables producers and quality control personnel to monitor fermentation conditions from internet-connected devices.
+
+### Automated Monitoring
+
+Reduces dependence on continuous manual measurements and supports early detection of unfavorable conditions.
+
+## Expected Impact
+
+The system was designed to support the following project targets:
+
+- Standardization of at least 80% of pilot fermentation processes.
+- A targeted 30% reduction in rejected production batches.
+- Improved cacao bean quality and potential market value.
+- Improved process traceability through historical records.
+- Reduced dependence on manual environmental measurements.
+- Greater accessibility to fermentation monitoring data.
+
+These figures represent project objectives rather than experimentally verified outcomes.
+
+## Limitations and Future Improvements
+
+Potential extensions include:
+
+- Long-term field validation across multiple fermentation batches.
+- Battery optimization for extended autonomous operation.
+- Improved environmental protection for electronic components.
+- Offline data storage during network interruptions.
+- Multi-device monitoring for multiple fermentation boxes.
+- Advanced statistical analysis of fermentation measurements.
+- Machine learning models for fermentation quality prediction.
+- Batch identification and QR-based traceability.
+
+These features represent potential future developments and are not presented as implemented functionality.
+
+## Application Areas
+
+- Precision Agriculture
+- Industrial IoT
+- Environmental Monitoring
+- Embedded Systems
+- Smart Farming
+- Agricultural Quality Control
+- Remote Sensor Monitoring
+- Data-Driven Process Optimization
+
+## Developer and Collaborators
+
+**Marco Sabino**
+
+IoT System Designer and Embedded Software Developer.
+
+Developed as an academic project in collaboration with an agricultural cacao cooperative in Tocache, San Martín, Peru.
+
+## Academic and Social Context
+
+This project combines computer science, embedded software engineering, electronics, sensor integration, and cloud computing to address a real agricultural challenge.
+
+Its primary purpose is to demonstrate how accessible technology can support local producers and improve agricultural process monitoring.
+
+## License
+
+This project was developed for academic purposes and to support cacao quality improvement initiatives in the San Martín region of Peru.
+
+No explicit open-source license is currently specified.
+
